@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+
+      # --locked fails if uv.lock is out of date with pyproject.toml
+      - run: uv sync --locked
+
+      - run: uvx --from rust-just just check
+
+      # Home Assistant's own check of the manifest, translations and icons
+      - uses: home-assistant/actions/hassfest@master
+
+  # a version in manifest.json without a GitHub release gets one
+  release:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - run: |
+          version="v$(jq -r .version custom_components/fi_collar/manifest.json)"
+          if ! gh release view "$version"; then
+            gh release create "$version" --target "$GITHUB_SHA" --generate-notes
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

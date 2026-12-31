@@ -1,0 +1,33 @@
+alias: "Rex: Battery Low"
+triggers:
+  - trigger: battery.level_crossed_threshold
+    target:
+      entity_id: sensor.rex_battery
+    options:
+      threshold:
+        type: below
+        value:
+          number: 40
+  # reminders, which also cover a level that dropped at night or during an outage
+  - trigger: time
+    at: ["08:00:00", "18:00:00"]
+conditions:
+  - condition: numeric_state
+    entity_id: sensor.rex_battery
+    below: 40
+  - condition: state
+    entity_id: binary_sensor.rex_charging
+    state: "off"
+  - condition: time
+    after: "08:00:00"
+    before: "20:00:00"
+actions:
+  - action: ntfy.publish
+    target:
+      entity_id: notify.phone
+    data:
+      title: "Rex: Battery Low"
+      message: "Rex's collar battery is {{ states('sensor.rex_battery') }}%."
+      priority: 3
+      tags: [battery]
+      sequence_id: rex-battery-low

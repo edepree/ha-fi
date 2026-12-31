@@ -1,0 +1,16 @@
+alias: "Rex: Lost Mode"
+triggers:
+  # without "from", this also fires when the reading returns after an outage
+  - trigger: state
+    entity_id: binary_sensor.rex_lost_mode
+    to: "on"
+actions:
+  - action: ntfy.publish
+    target:
+      entity_id: notify.phone
+    data:
+      title: "Rex: Lost Mode"
+      message: "Lost dog mode is active."
+      priority: 5
+      tags: [rotating_light]
+      sequence_id: rex-lost-mode

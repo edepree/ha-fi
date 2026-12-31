@@ -1,0 +1,54 @@
+[project]
+name = "ha-fi"
+version = "0"  # the release version is in manifest.json
+requires-python = ">=3.14.2"
+
+[dependency-groups]
+dev = [
+    "pytest-homeassistant>=2026.12.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+extend-exclude = ["*.md"]  # ruff would reformat the examples in CLAUDE.md
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F",                        # pycodestyle, pyflakes
+  "I",                                  # import order
+  "D",                                  # docstrings
+  "C", "PL",                            # comprehensions, complexity, pylint
+  "B", "BLE", "RUF", "TRY",             # likely bugs and exception handling
+  "ASYNC", "G", "LOG",                  # asyncio and logging
+  "FURB", "PERF", "PIE", "RET", "SIM",  # simpler code
+  "PTH", "T20", "UP",                   # pathlib, no print, current Python syntax
+  "PT",                                 # pytest style
+]
+ignore = [
+  "E501",                        # the formatter handles line length
+  "D417",                        # document only the arguments that need it
+  "PLR0913", "PLR0917",          # number of arguments
+  "PLR2004",                     # numbers without a name
+  "TRY003",                      # messages outside the exception class
+  "PERF401", "SIM108", "SIM110", # CLAUDE.md asks for plain if/else and loops
+]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components", "homeassistant"]
+combine-as-imports = true
+split-on-trailing-comma = false
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.rules]
+incompatible-property-override = "ignore"  # Home Assistant's cached_property reads as writable
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+addopts = "-p no:respx"  # let Home Assistant install its httpx alias first

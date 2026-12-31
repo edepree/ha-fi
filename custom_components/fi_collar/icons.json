@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "lost_mode": {
+        "default": "mdi:dog-side",
+        "state": {
+          "on": "mdi:alert"
+        }
+      }
+    },
+    "sensor": {
+      "last_connection": {
+        "default": "mdi:access-point"
+      }
+    }
+  }
+}

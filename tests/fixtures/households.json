@@ -1,0 +1,42 @@
+{
+  "data": {
+    "currentUser": {
+      "userHouseholds": [
+        {
+          "household": {
+            "pets": [
+              {
+                "id": "pet-rex",
+                "name": "Rex",
+                "device": {
+                  "info": {"buildId": "4.16.61-prod", "batteryPercent": 37, "bq27421Info": {"batteryPercent": 37}},
+                  "operationParams": {"mode": "NORMAL"},
+                  "lastConnectionState": {"__typename": "ConnectedToBase", "date": "2026-10-09T14:02:00.000Z"}
+                }
+              },
+              {
+                "id": "pet-bella",
+                "name": "Bella",
+                "device": {
+                  "info": {"buildId": "2.1.0-prod", "batteryPercent": 80, "isCharging": false},
+                  "operationParams": {"mode": "LOST_DOG"},
+                  "lastConnectionState": {"__typename": "ConnectedToCellular", "date": "2026-10-09T13:00:00.000Z"}
+                }
+              },
+              {"id": "pet-none", "name": "NoCollar", "device": null},
+              {
+                "id": "pet-broken",
+                "name": "Broken",
+                "device": {
+                  "info": {"buildId": "5.3.17-prod"},
+                  "operationParams": {"mode": "NORMAL"},
+                  "lastConnectionState": null
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

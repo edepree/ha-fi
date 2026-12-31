@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Sign in with your Fi app account.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Fi again",
+        "description": "Fi rejected the password for {email}. Enter the current one to resume updates.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Fi. Try again later.",
+      "invalid_auth": "Fi rejected the email or password."
+    },
+    "abort": {
+      "already_configured": "This Fi account is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "poll_minutes": "Polling interval"
+        },
+        "data_description": {
+          "poll_minutes": "How often to check Fi. Lost mode alerts can be delayed by up to this long."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "lost_mode": {
+        "name": "Lost mode"
+      }
+    },
+    "sensor": {
+      "last_connection": {
+        "name": "Last connection"
+      }
+    }
+  }
+}

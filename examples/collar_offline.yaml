@@ -1,0 +1,19 @@
+alias: "Rex: Collar Offline"
+triggers:
+  # turns true again at 08:00, which repeats the alert while the collar stays offline;
+  # do not lower the 60 minutes below twice the polling interval
+  - trigger: template
+    value_template: >-
+      {{ 8 <= now().hour < 20
+         and has_value('sensor.rex_last_connection')
+         and now() - states('sensor.rex_last_connection') | as_datetime > timedelta(minutes=60) }}
+actions:
+  - action: ntfy.publish
+    target:
+      entity_id: notify.phone
+    data:
+      title: "Rex: Collar Offline"
+      message: "Last connection {{ time_since(states('sensor.rex_last_connection') | as_datetime) }} ago."
+      priority: 4
+      tags: [warning]
+      sequence_id: rex-collar-offline

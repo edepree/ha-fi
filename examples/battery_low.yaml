@@ -12,12 +12,17 @@ triggers:
   - trigger: time
     at: ["08:00:00", "18:00:00"]
 conditions:
-  - condition: numeric_state
-    entity_id: sensor.rex_battery
-    below: 40
-  - condition: state
-    entity_id: binary_sensor.rex_charging
-    state: "off"
+  - condition: battery.is_level
+    target:
+      entity_id: sensor.rex_battery
+    options:
+      threshold:
+        type: below
+        value:
+          number: 40
+  - condition: battery.is_not_charging
+    target:
+      entity_id: binary_sensor.rex_charging
   - condition: time
     after: "08:00:00"
     before: "20:00:00"
@@ -28,6 +33,5 @@ actions:
     data:
       title: "Rex: Battery Low"
       message: "Rex's collar battery is {{ states('sensor.rex_battery') }}%."
-      priority: 3
       tags: [battery]
       sequence_id: rex-battery-low

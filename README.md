@@ -11,11 +11,11 @@ You need Home Assistant 2026.12 or later, and a GitHub account connected to the 
 
 1. Open this repository in the Marketplace with the button below, or choose **Add from link** in the Marketplace and enter `https://github.com/edepree/ha-fi`.
 2. Install it.
-3. Go to **Settings** > **Devices & services**, add **Fi Collar**, and sign in with your Fi account.
+3. Go to **Settings** > **Devices & Services**, add **Fi Collar**, and sign in with your Fi account.
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=edepree&repository=ha-fi&category=integration)
 
-An update needs a restart of Home Assistant.
+Restart Home Assistant after each update.
 
 ## Entities
 
@@ -34,7 +34,7 @@ A new collar appears at the next poll. All entities are unavailable while Fi can
 
 The integration checks Fi every 15 minutes. To change this, select **Configure** on the integration and enter 1 to 30 minutes.
 
-A change on the collar is seen at the next poll, so a lost mode alert can be late by up to one interval.
+Changes on the collar show up at the next poll, so a lost mode alert can be up to one interval late.
 
 ## Automations
 
@@ -58,7 +58,7 @@ To use one:
 
 ## Troubleshooting
 
-If collars are missing or unavailable, open the menu of the integration and choose **Download diagnostics**. The file has Fi's last response, with names, IDs and Wi-Fi networks removed. Check the file before you share it.
+If collars are missing or unavailable, open the integration's menu and choose **Download diagnostics**. The file has Fi's last response, with names, IDs and Wi-Fi networks removed. Check the file before you share it.
 
 ## Development
 

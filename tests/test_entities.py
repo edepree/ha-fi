@@ -30,10 +30,14 @@ async def test_states(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     assert state(hass, "binary_sensor.bella_charging") == "off"
     assert state(hass, "binary_sensor.bella_lost_mode") == "on"
 
-    # the trigger in examples/battery_low.yaml only works with this device class
+    # examples/battery_low.yaml only works with these device classes
     battery = hass.states.get("sensor.rex_battery")
     assert battery is not None
     assert battery.attributes["device_class"] == "battery"
+
+    charging = hass.states.get("binary_sensor.rex_charging")
+    assert charging is not None
+    assert charging.attributes["device_class"] == "battery_charging"
 
 
 async def test_unreadable_collar(

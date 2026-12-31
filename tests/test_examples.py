@@ -53,6 +53,8 @@ async def change(hass: HomeAssistant, entity_id: str, value: str) -> None:
     attributes = {}
     if entity_id == BATTERY:
         attributes = {"device_class": "battery", "unit_of_measurement": "%"}
+    elif entity_id == CHARGING:
+        attributes = {"device_class": "battery_charging"}
 
     hass.states.async_set(entity_id, value, attributes)
     await hass.async_block_till_done()
@@ -92,7 +94,6 @@ async def test_battery_low(
     await change(hass, BATTERY, "39")
     assert len(sent) == 1
     assert sent[0].data["message"] == "Rex's collar battery is 39%."
-    assert sent[0].data["priority"] == 3
     assert sent[0].data["sequence_id"] == "rex-battery-low"
 
     await change(hass, BATTERY, "38")

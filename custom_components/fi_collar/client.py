@@ -14,6 +14,7 @@ BASE_URL = "https://api.tryfi.com"
 TIMEOUT = aiohttp.ClientTimeout(total=30)
 # Apollo's CSRF guard rejects GETs without a non-simple content type
 GRAPHQL_HEADERS = {"content-type": "application/json"}
+# __typename is the connection type, which is only there for diagnostics
 STATUS_QUERY = (
     "query { currentUser { userHouseholds { household { pets { id name device { info "
     "operationParams { mode } lastConnectionState { __typename date } "
@@ -36,7 +37,7 @@ class PetStatus:
     pet_id: str
     name: str
     battery_percent: int
-    charging: bool
+    charging: bool | None
     last_connection: datetime
     lost_mode: bool
 
@@ -50,21 +51,30 @@ def _parse_fi_date(value: str) -> datetime:
     return parsed
 
 
+def _parse_charging(info: dict[str, Any]) -> bool | None:
+    """Return if a collar is charging, or None if it does not report this."""
+    if "isCharging" in info:
+        return info["isCharging"] is True
+
+    # some collars have this power chip; chargeState was only seen on the charger
+    power_chip = info.get("max77658Info")
+    if power_chip:
+        return "chargeState" in power_chip
+
+    return None
+
+
 def _parse_pet(pet: dict[str, Any]) -> PetStatus:
     """Parse one collared pet."""
     device = pet["device"]
     info = device["info"]
     connection = device["lastConnectionState"]
 
-    # only V1 collars report isCharging
-    on_base = connection["__typename"] == "ConnectedToBase"
-    charging = info.get("isCharging") is True or on_base
-
     return PetStatus(
         pet_id=pet["id"],
         name=pet["name"],
         battery_percent=round(float(info["batteryPercent"])),
-        charging=charging,
+        charging=_parse_charging(info),
         last_connection=_parse_fi_date(connection["date"]),
         lost_mode=device["operationParams"]["mode"] == "LOST_DOG",
     )

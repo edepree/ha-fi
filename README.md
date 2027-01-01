@@ -24,7 +24,7 @@ Each pet with a collar is a device with these entities:
 | Entity | Value |
 |---|---|
 | Battery | percent |
-| Charging | on while the collar charges or is on its base |
+| Charging | on while the collar charges; unknown if the collar does not report this |
 | Last connection | when the collar last connected to Fi |
 | Lost mode | on while lost dog mode is on |
 

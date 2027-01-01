@@ -112,6 +112,11 @@ async def test_battery_low(
     await move_to(hass, freezer, "2026-10-10 18:00")
     assert len(sent) == 3
 
+    # not every collar reports whether it charges
+    await change(hass, CHARGING, "unknown")
+    await move_to(hass, freezer, "2026-10-11 08:00")
+    assert len(sent) == 4
+
 
 async def test_collar_offline(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, sent: list[ServiceCall]

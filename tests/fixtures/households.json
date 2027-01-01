@@ -18,7 +18,7 @@
                 "id": "pet-bella",
                 "name": "Bella",
                 "device": {
-                  "info": {"buildId": "2.1.0-prod", "batteryPercent": 80, "isCharging": false},
+                  "info": {"buildId": "2.1.0-prod", "batteryPercent": 80, "isCharging": true},
                   "operationParams": {"mode": "LOST_DOG"},
                   "lastConnectionState": {"__typename": "ConnectedToCellular", "date": "2026-10-09T13:00:00.000Z"}
                 }

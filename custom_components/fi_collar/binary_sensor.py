@@ -41,15 +41,15 @@ async def async_setup_entry(
 
 
 class ChargingSensor(FiEntity, BinarySensorEntity):
-    """Whether a collar is charging or on its base."""
+    """Whether a collar is charging."""
 
     _key = "charging"
     _attr_device_class = BinarySensorDeviceClass.BATTERY_CHARGING
 
     @property
     @override
-    def is_on(self) -> bool:
-        """Return if the collar is charging."""
+    def is_on(self) -> bool | None:
+        """Return if the collar is charging, or None if it does not report this."""
         return self.pet.charging
 
 

@@ -27,28 +27,38 @@ async def test_reads_collars(fi_client: client.FiClient) -> None:
         pet_id="pet-rex",
         name="Rex",
         battery_percent=37,
-        charging=True,
+        charging=None,
         last_connection=datetime(2026, 10, 9, 14, 2, tzinfo=UTC),
         lost_mode=False,
     )
-    assert pets["pet-bella"].charging is False
+    assert pets["pet-bella"].charging is True
     assert pets["pet-bella"].lost_mode is True
 
 
-async def test_v1_collar_reports_charging(
-    fi: FakeFi, fi_client: client.FiClient
+@pytest.mark.parametrize(
+    ("charging_info", "expected"),
+    [
+        ({"isCharging": True}, True),
+        ({"isCharging": False}, False),
+        ({"max77658Info": {"chargeState": "CHARGE_STATE_FAST_CHARGE_CC"}}, True),
+        ({"max77658Info": {"currentUa": -368}}, False),
+        ({"max77658Info": None}, None),
+        ({}, None),
+    ],
+)
+async def test_charging(
+    fi: FakeFi,
+    fi_client: client.FiClient,
+    charging_info: dict[str, Any],
+    expected: bool | None,
 ) -> None:
-    """Test a V1 collar that charges away from its base."""
-    away_from_base = {
-        "__typename": "ConnectedToCellular",
-        "date": "2026-10-09T14:02:00.000Z",
-    }
-    info = {"batteryPercent": 37, "isCharging": True}
-    fi.replies = [(200, rex_with(info=info, lastConnectionState=away_from_base))]
+    """Test the ways in which collars report charging, or do not."""
+    info = {"batteryPercent": 37, **charging_info}
+    fi.replies = [(200, rex_with(info=info))]
 
     pets = await fi_client.fetch_pets()
 
-    assert pets["pet-rex"].charging is True
+    assert pets["pet-rex"].charging is expected
 
 
 async def test_info_as_json_string(fi: FakeFi, fi_client: client.FiClient) -> None:

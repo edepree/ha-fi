@@ -23,11 +23,11 @@ async def test_states(hass: HomeAssistant, entry: MockConfigEntry) -> None:
 
     assert state(hass, "sensor.rex_battery") == "37"
     assert state(hass, "sensor.rex_last_connection") == "2026-10-09T14:02:00+00:00"
-    assert state(hass, "binary_sensor.rex_charging") == "on"
+    assert state(hass, "binary_sensor.rex_charging") == "unknown"
     assert state(hass, "binary_sensor.rex_lost_mode") == "off"
 
     assert state(hass, "sensor.bella_battery") == "80"
-    assert state(hass, "binary_sensor.bella_charging") == "off"
+    assert state(hass, "binary_sensor.bella_charging") == "on"
     assert state(hass, "binary_sensor.bella_lost_mode") == "on"
 
     # examples/battery_low.yaml only works with these device classes
